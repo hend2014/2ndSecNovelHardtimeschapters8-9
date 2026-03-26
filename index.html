@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hard Times — Chapters 8 & 9 | Charles Dickens</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --gold: #d4af37;
+            --text: #f5f5f5;
+            --text-muted: #b8b8b8;
+            --card-bg: rgba(255,255,255,0.05);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            background: linear-gradient(rgba(26,26,46,0.85), rgba(22,33,62,0.92)),
+                        url('https://images.unsplash.com/photo-1565626424178-c699f6601afd?w=1920&h=1080&fit=crop') center/cover;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.1) 2px,rgba(0,0,0,0.1) 4px);
+            pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 800px; }
+        .hero h1 {
+            font-size: 4rem; margin-bottom: 0.5rem;
+            text-transform: uppercase; letter-spacing: 0.1em;
+            background: linear-gradient(45deg, var(--text), var(--gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero .author { font-size: 1.5rem; color: var(--gold); margin-bottom: 1rem; letter-spacing: 0.2em; }
+        .hero .subtitle { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2rem; }
+        .chapter-badge {
+            display: inline-block; background: var(--accent); color: white;
+            padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: bold;
+            margin: 0 0.5rem; box-shadow: 0 4px 15px rgba(233,69,96,0.4);
+        }
+
+        /* NAV */
+        .nav {
+            position: sticky; top: 0;
+            background: rgba(26,26,46,0.97); backdrop-filter: blur(10px);
+            padding: 1rem; z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-content {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+        }
+        .nav a {
+            color: var(--text-muted); text-decoration: none;
+            padding: 0.5rem 1rem; border-radius: 5px;
+            transition: all 0.3s; font-weight: 500;
+        }
+        .nav a:hover { color: var(--gold); background: rgba(212,175,55,0.1); }
+
+        /* SECTIONS */
+        section { max-width: 1000px; margin: 0 auto; padding: 4rem 2rem; }
+        .section-alt { background: rgba(0,0,0,0.2); margin: 0; max-width: 100%; padding: 4rem 2rem; }
+        .section-alt > div { max-width: 1000px; margin: 0 auto; }
+
+        h2 {
+            font-size: 2.2rem; margin-bottom: 1.5rem; color: var(--gold);
+            border-bottom: 2px solid var(--accent); padding-bottom: 0.5rem;
+        }
+        h3 { font-size: 1.7rem; color: var(--accent); margin: 2rem 0 1rem; }
+        h4 { font-size: 1.2rem; color: var(--gold); margin: 1.5rem 0 0.5rem; }
+
+        /* CARDS */
+        .card {
+            background: var(--card-bg); border-radius: 15px; padding: 2rem;
+            margin: 2rem 0; border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px); transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); border-color: var(--gold); }
+
+        /* IMAGE */
+        .image-container {
+            width: 100%; height: 380px; border-radius: 15px; overflow: hidden;
+            margin: 2rem 0; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .image-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .image-container:hover img { transform: scale(1.05); }
+        .image-caption {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 2rem 1.5rem 1.5rem; color: var(--text-muted); font-style: italic;
+        }
+
+        /* AUDIO CONTROLS */
+        .audio-controls {
+            background: linear-gradient(135deg, rgba(233,69,96,0.15), rgba(212,175,55,0.15));
+            border: 2px solid var(--accent); border-radius: 15px; padding: 1.5rem;
+            margin: 2rem 0; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+        }
+        .audio-btn {
+            background: linear-gradient(45deg, var(--accent), #ff6b6b);
+            color: white; border: none; padding: 0.9rem 1.8rem;
+            border-radius: 50px; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-size: 0.95rem; font-weight: 600; transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(233,69,96,0.4);
+            min-width: 220px; justify-content: center;
+        }
+        .audio-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(233,69,96,0.6); }
+        .audio-btn.playing { animation: pulse 1.5s infinite; }
+        @keyframes pulse {
+            0%,100% { box-shadow: 0 0 0 0 rgba(233,69,96,0.7); }
+            50% { box-shadow: 0 0 0 18px rgba(233,69,96,0); }
+        }
+        .audio-status { color: var(--text-muted); font-size: 0.9rem; }
+        .audio-status.playing { color: var(--accent); }
+
+        .audio-wave { display: none; align-items: center; gap: 3px; height: 20px; }
+        .audio-wave.playing { display: flex; }
+        .audio-wave span { width: 3px; background: var(--accent); border-radius: 2px; animation: wv 1s ease-in-out infinite; }
+        .audio-wave span:nth-child(1){height:10px;animation-delay:0s}
+        .audio-wave span:nth-child(2){height:15px;animation-delay:0.1s}
+        .audio-wave span:nth-child(3){height:20px;animation-delay:0.2s}
+        .audio-wave span:nth-child(4){height:15px;animation-delay:0.3s}
+        .audio-wave span:nth-child(5){height:10px;animation-delay:0.4s}
+        @keyframes wv { 0%,100%{transform:scaleY(0.5)} 50%{transform:scaleY(1)} }
+
+        .speed-control { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; }
+        .speed-btn {
+            background: rgba(255,255,255,0.1); border: 1px solid var(--gold);
+            color: var(--gold); padding: 0.3rem 0.8rem; border-radius: 20px;
+            cursor: pointer; transition: all 0.3s; font-size: 0.85rem;
+        }
+        .speed-btn:hover, .speed-btn.active { background: var(--gold); color: var(--primary); }
+
+        /* LISTS */
+        .key-points { list-style: none; padding: 0; }
+        .key-points li {
+            padding: 0.9rem 0 0.9rem 2rem; position: relative;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .key-points li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+
+        /* QUOTES */
+        .quote-block {
+            background: linear-gradient(135deg, rgba(212,175,55,0.08), rgba(233,69,96,0.08));
+            border-left: 4px solid var(--gold); padding: 1.5rem;
+            margin: 1.5rem 0; border-radius: 0 10px 10px 0;
+            font-style: italic; position: relative;
+        }
+        .quote-block::before {
+            content: '"'; font-size: 4rem; position: absolute;
+            top: -1rem; left: 0.5rem; color: var(--gold); opacity: 0.25;
+        }
+        .quote-block cite {
+            display: block; margin-top: 0.8rem;
+            color: var(--text-muted); font-style: normal; font-size: 0.88rem;
+        }
+
+        /* THEME TAGS */
+        .theme-tags { display: flex; gap: 0.8rem; flex-wrap: wrap; margin: 1rem 0; }
+        .theme-tag {
+            background: rgba(212,175,55,0.15); color: var(--gold);
+            padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.88rem;
+            border: 1px solid var(--gold);
+        }
+
+        /* STUDY QUESTIONS */
+        .question {
+            background: rgba(233,69,96,0.08); border: 1px solid var(--accent);
+            border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0;
+        }
+        .question h4 { color: var(--accent); margin-bottom: 0.8rem; }
+        .answer {
+            background: rgba(255,255,255,0.04); padding: 1rem; border-radius: 8px;
+            margin-top: 1rem; border-left: 3px solid var(--gold);
+        }
+
+        /* CHARACTER GRID */
+        .character-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .character-card {
+            background: var(--card-bg); border-radius: 12px; padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s;
+        }
+        .character-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+        .character-card h4 { color: var(--accent); margin-bottom: 0.5rem; }
+
+        /* TWO COLUMN */
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0; }
+
+        /* FADE IN */
+        .fade-in { opacity: 0; transform: translateY(25px); transition: opacity 0.6s, transform 0.6s; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        footer { text-align: center; padding: 3rem 2rem; background: rgba(0,0,0,0.3); color: var(--text-muted); margin-top: 4rem; }
+
+        @media(max-width:768px){
+            .hero h1{font-size:2.5rem}
+            .two-column{grid-template-columns:1fr}
+            .nav-content{gap:0.5rem}
+            .audio-controls{flex-direction:column;align-items:stretch}
+            .speed-control{margin-left:0;justify-content:center}
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="hero-content">
+        <h1>Hard Times</h1>
+        <p class="author">Charles Dickens</p>
+        <p class="subtitle">A Study of Industrial Life and Human Struggle</p>
+        <div>
+            <span class="chapter-badge">Chapter 8</span>
+            <span class="chapter-badge">Chapter 9</span>
+        </div>
+        <p style="margin-top:2rem;color:var(--text-muted);max-width:600px;">
+            The story of Stephen Blackpool — a factory worker trapped in an impossible marriage,
+            seeking hope in the industrial darkness of Coketown.
+        </p>
+    </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+    <div class="nav-content">
+        <a href="#chapter8">Chapter 8</a>
+        <a href="#chapter9">Chapter 9</a>
+        <a href="#characters">Characters</a>
+        <a href="#themes">Themes</a>
+        <a href="#quotes">Quotes</a>
+        <a href="#study">Study Questions</a>
+    </div>
+</nav>
+
+<!-- ==================== CHAPTER 8 ==================== -->
+<section id="chapter8">
+    <h2>Chapter 8: Stephen Blackpool</h2>
+
+    <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=1200&h=600&fit=crop" alt="Industrial factory">
+        <div class="image-caption">The industrial landscape of Coketown — where machines dominate and workers toil endlessly</div>
+    </div>
+
+    <!-- AUDIO: Chapter 8 Overview -->
+    <div class="audio-controls">
+        <button class="audio-btn" id="btn-ch8" onclick="playNarration('ch8')">
+            <span>🔊</span><span id="text-ch8">Play Chapter 8 Overview</span>
+        </button>
+        <div class="audio-wave" id="wave-ch8"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="audio-status" id="status-ch8">Ready to play</div>
+        <div class="speed-control">
+            <span style="color:var(--text-muted);font-size:0.85rem;">Speed:</span>
+            <button class="speed-btn active" onclick="setSpeed(0.8)" id="speed-0.8">0.8x</button>
+            <button class="speed-btn" onclick="setSpeed(1)" id="speed-1">1x</button>
+            <button class="speed-btn" onclick="setSpeed(1.2)" id="speed-1.2">1.2x</button>
+        </div>
+    </div>
+
+    <div class="card fade-in">
+        <h3>Key Events</h3>
+        <ul class="key-points">
+            <li><strong>Introduction of Stephen Blackpool:</strong> Stephen is a middle-aged factory worker, often referred to as "Old Stephen" due to his prematurely aged appearance caused by the hardships he has endured.</li>
+            <li><strong>Meeting with Rachael:</strong> After work, Stephen waits for Rachael, a woman he deeply cares for. They walk together, and it is evident that Stephen has strong feelings for her, though they are not married.</li>
+            <li><strong>Return Home:</strong> Stephen returns to his rented room to find his drunken wife, who has come back after one of her frequent absences. This encounter highlights the misery in Stephen's personal life.</li>
+            <li><strong>Contrast Between Women:</strong> The chapter contrasts the sweet and caring Rachael with Stephen's drunken and abusive wife, emphasizing the emotional turmoil in Stephen's life.</li>
+            <li><strong>Stephen's Workday:</strong> The chapter begins with Stephen Blackpool working tirelessly at the factory. The harsh conditions and monotonous labor highlight the dehumanizing effects of industrialization.</li>
+            <li><strong>Visit to Mr. Bounderby:</strong> During his noon break, Stephen visits Mr. Bounderby to seek advice about his troubled marriage. Bounderby is at home, enjoying a luxurious lunch with Mrs. Sparsit.</li>
+            <li><strong>Stephen's Plea:</strong> Stephen explains his situation to Bounderby, detailing how his wife has become a hopeless alcoholic and frequently disappears, only to return and cause more distress. He asks if there is any way to legally end his marriage.</li>
+            <li><strong>Bounderby's Response:</strong> Bounderby dismisses Stephen's plea, stating that divorce is too expensive and not an option for someone of Stephen's social standing. He insists that Stephen must accept his situation and continue to fulfill his marital obligations.</li>
+            <li><strong>Mrs. Sparsit's Reaction:</strong> Mrs. Sparsit is scandalized by Stephen's request and looks down on him for daring to question the sanctity of marriage.</li>
+            <li><strong>Stephen's Departure:</strong> Disheartened, Stephen leaves Bounderby's residence, realizing that there is no escape from his unhappy marriage.</li>
+        </ul>
+    </div>
+
+    <h3>The Contrast Between Two Women</h3>
+    <div class="two-column">
+        <div class="card character-card">
+            <h4>Rachael</h4>
+            <p>A kind and caring woman who Stephen loves, but cannot marry due to his existing marriage. She was also a Hand in the Bounderby factory. Her face was quiet, with gentle eyes. Her hair was dark. She was about thirty-five. She was Stephen's friend.</p>
+        </div>
+        <div class="card character-card">
+            <h4>Stephen's Wife</h4>
+            <p>A drunken and abusive woman who causes Stephen much distress. She took to drinking, stopped working, and sold the furniture and clothes to buy drink. She frequently disappears for periods then returns, causing more misery each time.</p>
+        </div>
+    </div>
+
+    <!-- AUDIO: Bounderby Scene -->
+    <div class="card fade-in">
+        <h3>Stephen's Plea to Bounderby</h3>
+        <div class="audio-controls" style="margin-top:0;">
+            <button class="audio-btn" id="btn-bound" onclick="playNarration('bound')">
+                <span>🔊</span><span id="text-bound">Play Bounderby Scene</span>
+            </button>
+            <div class="audio-wave" id="wave-bound"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="audio-status" id="status-bound">Ready to play</div>
+        </div>
+
+        <p>During his noon break, Stephen visits Mr. Bounderby's house. He finds Bounderby at home, enjoying a luxurious lunch with Mrs. Sparsit. Stephen humbly asks for advice about his troubled marriage.</p>
+
+        <div class="quote-block">
+            <p>"I've come, sir, to ask your advice. I need it badly."</p>
+            <cite>— Stephen Blackpool, seeking help from his employer</cite>
+        </div>
+
+        <p>Bounderby's response is cold and dismissive. The manner in which Bounderby dealt with Stephen was short of sympathy. He ignored the poor man's suffering altogether, and assured him that there was no way out for him.</p>
+
+        <div class="quote-block">
+            <p>"Now, Stephen, what's the matter with you? You haven't come to make a complaint."</p>
+            <cite>— Mr. Bounderby, showing no sympathy</cite>
+        </div>
+
+        <p>Stephen told Bounderby he had the friendship of the best woman living, and if it wasn't for her, he should go mad. Mrs. Sparsit was scandalized by Stephen's request to end his marriage. Bounderby explains that the one and open way to divorce would cost no less than a thousand pounds, perhaps three thousand, which was completely impossible for Stephen. He told him that all the roads were blocked against his desire.</p>
+
+        <div class="quote-block">
+            <p>"I have the friendship of the best woman living. If it wasn't for her, I should go mad."</p>
+            <cite>— Stephen, speaking of Rachael's importance in his life</cite>
+        </div>
+
+        <div class="quote-block">
+            <p>"Life is a mess. And the sooner I'm dead, the better."</p>
+            <cite>— Stephen's despair after learning there is no escape from his unhappy marriage</cite>
+        </div>
+    </div>
+
+    <!-- Chapter 8 Themes -->
+    <div class="card fade-in">
+        <h3>Themes &amp; Analysis — Chapter 8</h3>
+        <p><strong>Industrialization:</strong> The chapter highlights the harsh realities of life for factory workers in Coketown. Stephen's struggles reflect the broader social issues of the time. The chapter also emphasizes the stark contrast between the lives of the factory workers and the wealthy factory owners. Stephen's plight highlights the lack of empathy and support for the working class.</p>
+        <br>
+        <p><strong>Class and Social Status:</strong> Stephen's life illustrates the difficulties faced by the working class and the lack of empathy from the upper class. Bounderby's response to Stephen's plea underscores the rigid class distinctions and the limited options available to the working class.</p>
+        <br>
+        <p><strong>Marriage and Divorce:</strong> The chapter critiques the legal and social constraints surrounding marriage and divorce, particularly in the lower class. Stephen cannot legally end his marriage because it would cost between one thousand to three thousand pounds — completely beyond his reach.</p>
+        <br>
+        <p><strong>Love and Sacrifice:</strong> Stephen's unfulfilled love for Rachael and his sense of duty towards his wife showcase the themes of love and sacrifice.</p>
+    </div>
+</section>
+
+<!-- ==================== CHAPTER 9 ==================== -->
+<div class="section-alt" id="chapter9">
+    <div>
+        <h2>Chapter 9: The Old Woman</h2>
+
+        <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=1200&h=600&fit=crop" alt="Mysterious figure">
+            <div class="image-caption">A mysterious stranger appears — connecting past and present in the industrial town</div>
+        </div>
+
+        <!-- AUDIO: Chapter 9 Overview -->
+        <div class="audio-controls">
+            <button class="audio-btn" id="btn-ch9" onclick="playNarration('ch9')">
+                <span>🔊</span><span id="text-ch9">Play Chapter 9 Overview</span>
+            </button>
+            <div class="audio-wave" id="wave-ch9"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="audio-status" id="status-ch9">Ready to play</div>
+        </div>
+
+        <div class="card fade-in">
+            <h3>Summary of Chapter 9</h3>
+            <p>Stephen Blackpool meets an old woman outside Mr. Bounderby's house. She inquires about Bounderby's well-being and reveals she visits Coketown once a year to see him from afar. Stephen reflects on his unfulfilled love for Rachael and his unhappy marriage.</p>
+            <br>
+            <p>Stephen Blackpool returns home after his shift to find Rachael caring for his bedridden wife. Rachael, who grew up with Stephen's wife and was her best friend, feels a duty to help despite the difficult circumstances.</p>
+            <br>
+            <p>As Stephen watches Rachael tend to his wife, he is reminded of the dark thoughts he had about his wife on his way home. Overcome with emotion, he eventually falls into an uneasy sleep. He wakes up to see his wife attempting to poison herself. Stephen freezes, unable to act, but Rachael quickly intervenes and saves her.</p>
+            <br>
+            <p>This chapter highlights Rachael's selflessness and compassion, contrasting sharply with Stephen's despair and helplessness. It also underscores the themes of duty, friendship, and the harsh realities faced by the working class.</p>
+        </div>
+
+        <div class="card fade-in">
+            <h3>The Mysterious Encounter — The Old Woman</h3>
+
+            <div class="quote-block">
+                <p>"Excuse me, sir, didn't I see you come out of that gentleman's house?"</p>
+                <cite>— The old woman's question to Stephen</cite>
+            </div>
+
+            <p>Stephen had just left Bounderby's house and crossed the street when an old woman touched his arm. She was in clean and plain dress, and had obviously travelled some distance. She inquired about Bounderby and was grateful for his answers. She even went to have a look at Bounderby's factory from the outside. She was clearly interested in Bounderby and happy for his achievement.</p>
+
+            <div class="quote-block">
+                <p>"I spend my savings like this once every year. I come to see that gentleman."</p>
+                <cite>— The old woman revealing she makes a 60-kilometre trip annually just to see Bounderby</cite>
+            </div>
+
+            <p>The old woman was simple enough to think that all was well with the workers in Bounderby's factory. She asked Stephen if he was happy and, of course, expected him to be. When she learnt that Stephen had worked with Bounderby for about twelve years, she kissed his hand gratefully. Later, that woman turned out to be Mrs. Pegler — Bounderby's mother.</p>
+
+            <div class="quote-block">
+                <p>"Are you happy? How long have you worked there?"</p>
+                <cite>— The old woman, assuming factory life must be wonderful</cite>
+            </div>
+        </div>
+
+        <div class="card fade-in">
+            <h3>Rachael's Compassion</h3>
+
+            <div class="image-container" style="height:300px;">
+                <img src="https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=1200&h=600&fit=crop" alt="Nursing care">
+                <div class="image-caption">Rachael tends to Stephen's wife with selfless devotion</div>
+            </div>
+
+            <p>Rachel went to Stephen's house to look after his wife who was very ill. She used to work with her when they were girls. Rachel cleaned the room, lighted a fire, and tidied up and nursed the sick woman. When Stephen came back, his eyes fell on the bottle with the label "Poison." He turned very white, and a sudden horror seemed to seize him, making his limbs shake.</p>
+
+            <div class="quote-block">
+                <p>"So I came to do what little I could."</p>
+                <cite>— Rachael, explaining her presence at Stephen's home to care for his wife, her old friend</cite>
+            </div>
+
+            <div class="quote-block">
+                <p>"I can keep awake many nights. It's you who are in need of rest."</p>
+                <cite>— Rachael to Stephen, showing her willingness to stay and continue care for his sake and for his wife's sake, too</cite>
+            </div>
+
+            <h4>The Suicide Attempt — How Stephen's Wife Was Saved</h4>
+            <p>She wanted to drink the bottle on the table beside her bed, unaware that it contained poison. She was saved by Rachael who sprang up and fought her till she managed to take the poison from her. If Stephen's wife had drunk the poison, she would have offered Stephen and Rachael the solution to their problem. Stephen went down on his knees before Rachael to express his gratitude to her angelic act. She saved his wife's life, and him from killing his wife or himself or both.</p>
+
+            <div class="quote-block">
+                <p>"You're trembling with the cold and wet."</p>
+                <cite>— Rachael's remark to Stephen, though in fact he was trembling with fear at the sight of the bottle of poison, which could have put an end to his troubles</cite>
+            </div>
+
+            <div class="quote-block">
+                <p>"When she gets better, Stephen, it's to be hoped that she'll leave you to yourself again."</p>
+                <cite>— Rachael consoling Stephen, as his sick wife used to desert him for long periods then come back to disturb his worried life</cite>
+            </div>
+
+            <div class="quote-block">
+                <p>"You're an angel, Rachel."</p>
+                <cite>— Stephen's tribute to Rachael's selflessness; in spite of their desperate love, she helped him in his troubles and took care of the woman who stood in the way of their love</cite>
+            </div>
+        </div>
+
+        <!-- Chapter 9 Themes -->
+        <div class="card fade-in">
+            <h3>Themes &amp; Analysis — Chapter 9</h3>
+            <p><strong>Class Disparity:</strong> The old woman's admiration for the factory contrasts with the harsh reality of the workers' lives. She sees only Bounderby's wealth and power, not the suffering of the workers within.</p>
+            <br>
+            <p><strong>Unfulfilled Love:</strong> Stephen's longing for Rachael and his despair over his marriage. Stephen reflects on his unfulfilled love for Rachael and his unhappy marriage throughout this chapter.</p>
+            <br>
+            <p><strong>Compassion and Duty:</strong> Rachael's actions highlight her sense of duty and compassion. She cares for the very woman who stands between her and happiness, because they were best friends in their youth.</p>
+            <br>
+            <p><strong>Despair and Helplessness:</strong> Stephen's inability to act when his wife attempts suicide underscores his despair. He freezes completely, unable to stop what could solve all his problems.</p>
+            <br>
+            <p><strong>Social Injustice:</strong> The rigid social structures that prevent Stephen from escaping his unhappy marriage. The chapter reflects the harsh realities faced by the working class.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== CHARACTERS ==================== -->
+<section id="characters">
+    <h2>Key Characters</h2>
+    <div class="character-grid">
+        <div class="character-card fade-in">
+            <h4>Stephen Blackpool</h4>
+            <p>A Hand at Mr. Bounderby's factory in Coketown. He was forty years of age, but looked older. He had a hard life. A factory worker who faces numerous hardships both at work and in his personal life. Trapped in an unhappy marriage, in love with Rachael, seeking a way out through divorce. Represents the dignity and suffering of the working class.</p>
+        </div>
+        <div class="character-card fade-in">
+            <h4>Rachael</h4>
+            <p>A kind and caring woman who Stephen loves, but cannot marry due to his existing marriage. She was also a Hand in the Bounderby factory. Her face was quiet, with gentle eyes. Her hair was dark. She was about thirty-five. Selfless, compassionate, and morally upright — she cares even for the woman who prevents her happiness.</p>
+        </div>
+        <div class="character-card fade-in">
+            <h4>Stephen's Wife</h4>
+            <p>His wife was a dirty, wild-looking woman, mad over drink. She was his great problem. She took to drinking, stopped working and sold the furniture and clothes to buy drink. A drunken and abusive woman who causes Stephen much distress, and the legal and financial barrier to his freedom.</p>
+        </div>
+        <div class="character-card fade-in">
+            <h4>Mr. Bounderby</h4>
+            <p>The factory owner, representing the upper class. Stephen's employer who dismisses his plea with cold indifference. He informed Stephen that all the roads were blocked regarding divorce and that it would cost a fortune. Bounderby's response underscores the rigid class distinctions and the limited options available to the working class.</p>
+        </div>
+        <div class="character-card fade-in">
+            <h4>Mrs. Sparsit</h4>
+            <p>Bounderby's housekeeper who is scandalized by Stephen's request and looks down on him for daring to question the sanctity of marriage. Represents upper-class moral judgment and the hypocrisy of the wealthy toward working-class suffering.</p>
+        </div>
+        <div class="character-card fade-in">
+            <h4>The Old Woman (Mrs. Pegler)</h4>
+            <p>A mysterious figure who shows a deep interest in Bounderby. She saves some money to make a 60-kilometre trip once every year just to see him from afar. She is simple enough to think that all was well with the workers in Bounderby's factory. She later turns out to be Mrs. Pegler — Bounderby's mother.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== THEMES ==================== -->
+<div class="section-alt" id="themes">
+    <div>
+        <h2>Themes &amp; Analysis</h2>
+        <div class="theme-tags">
+            <span class="theme-tag">Industrialization</span>
+            <span class="theme-tag">Class Disparity</span>
+            <span class="theme-tag">Marriage &amp; Divorce</span>
+            <span class="theme-tag">Unfulfilled Love</span>
+            <span class="theme-tag">Social Injustice</span>
+            <span class="theme-tag">Compassion &amp; Duty</span>
+            <span class="theme-tag">Despair &amp; Helplessness</span>
+        </div>
+
+        <div class="card fade-in">
+            <h3>Industrialization and Dehumanization</h3>
+            <p>The chapters emphasize the stark contrast between the lives of the factory workers and the wealthy factory owners. Stephen's plight highlights the lack of empathy and support for the working class. The industrial system treats workers as "Hands" — mere tools for production. The harsh conditions and monotonous labor highlight the dehumanizing effects of industrialization. Stephen's struggles reflect the broader social issues of the time.</p>
+        </div>
+        <div class="card fade-in">
+            <h3>Class and Social Status</h3>
+            <p>Stephen's life illustrates the difficulties faced by the working class and the lack of empathy from the upper class. Bounderby's response to Stephen's plea underscores the rigid class distinctions and the limited options available to the working class. Divorce is a luxury only the wealthy can afford. Stephen is trapped not just by law, but by economic impossibility.</p>
+        </div>
+        <div class="card fade-in">
+            <h3>Marriage, Divorce and Legal Constraints</h3>
+            <p>Dickens critiques the legal and social constraints surrounding marriage and divorce, particularly for the lower class. Stephen cannot divorce his abusive wife because it would cost between one thousand to three thousand pounds. The law punished the husband who ran away from his wife, or married another woman besides her. The law protects the institution of marriage but not the individuals trapped within it.</p>
+        </div>
+        <div class="card fade-in">
+            <h3>Unfulfilled Love and Sacrifice</h3>
+            <p>Stephen's unfulfilled love for Rachael and his sense of duty towards his wife showcase the themes of love and sacrifice. Stephen's longing for Rachael and his despair over his marriage is a constant presence. Rachael's selflessness — caring for the woman who stands between her and happiness — demonstrates moral nobility that transcends her circumstances.</p>
+        </div>
+        <div class="card fade-in">
+            <h3>Compassion, Duty, Despair and Helplessness</h3>
+            <p>Rachael's actions highlight her sense of duty and compassion. She cleaned the room, lighted a fire, and tidied up and nursed the sick woman. Contrasting sharply with this, Stephen's inability to act when his wife attempts suicide underscores his despair and helplessness. He is trapped between moral duty and a desperate desire for freedom, paralyzed at the moment of crisis.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== QUOTES ==================== -->
+<section id="quotes">
+    <h2>Important Quotes</h2>
+
+    <div class="audio-controls">
+        <button class="audio-btn" id="btn-quotes" onclick="playNarration('quotes')">
+            <span>🔊</span><span id="text-quotes">Play Quotes Narration</span>
+        </button>
+        <div class="audio-wave" id="wave-quotes"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="audio-status" id="status-quotes">Ready to play</div>
+    </div>
+
+    <h3>Chapter 8 Quotes</h3>
+
+    <div class="quote-block fade-in">
+        <p>"I don't see Rachel."</p>
+        <cite>— Stephen Blackpool said this to himself, one wet night, when all the Hands were hurrying home after work. Rachel was the apple of his eye and the comfort of his heart in the mess of all his life. He had been tied to a bad wife who used to leave him then come back, drunk and in need of money to buy more drink.</cite>
+    </div>
+
+    <div class="quote-block fade-in">
+        <p>"I never know when I'm going to leave work and it's better for us not to be seen together. We're old friends, but it's better."</p>
+        <cite>— These words were said by Rachel to Stephen Blackpool when he met her after the end of the work day. Stephen was fond of her and wanted to marry her, but the law prevented him. She was fond of him as well. But she disliked to be seen with him, for he was a married man and people might talk.</cite>
+    </div>
+
+    <div class="quote-block fade-in">
+        <p>"But it's hard, Rachel."</p>
+        <cite>— Stephen said this to Rachel who advised him not to let people see them together. There was not the least hope of their getting married, because Stephen had already been married to another woman who was the cause of his misery.</cite>
+    </div>
+
+    <div class="quote-block fade-in">
+        <p>"Mercy of Heaven! Have you come back again?"</p>
+        <cite>— Stephen said this to his wife. After a period of absence, she had come back, drunk and dirty. Then she went to sleep leaving him to sleep the night in a chair.</cite>
+    </div>
+
+    <div class="quote-block fade-in">
+        <p>"I've come, sir, to ask your advice. I need it badly."</p>
+        <cite>— These words were said by Stephen to Bounderby. He visited Bounderby to find him a way out of his unhappy marriage. His wife took to drinking, stopped working, and sold the furniture and clothes to buy drink.</cite>
+    </div>
+
+    <div class="quote-block fade-in">
+        <p>"Now, Stephen, what's the matter with you? You haven't come to make a complaint."</p>
+        <cite>— This was said by Mr. Bounderby, Stephen's employer, when the latter called on him for advice. The manner in which Bounderby dealt with Stephen was short of sympathy. He ignored the poor man's suffering altogether, and assured him that there was no way out for him.</cite>
+    </div>
+
+    <div class="quote-block fade-in">
+        <p>"I have the friendship of the best woman living. If it wasn't for her, I should go mad."</p>
+        <cite>— These words were said to Bounderby by Stephen who wanted to find a way to divorce his wife and marry Rachel, or he would go mad with unhappiness.</cite>
+    </div>
+
+    <div class="quote-block fade-in">
+        <p>"Life is a mess. And the sooner I'm dead, the better."</p>
+        <cite>— These words were said by Stephen to Bounderby and Sparsit, when they told him that all the roads were blocked against his desire to divorce his wife. The one and open way would cost him no less than a thousand pounds, perhaps three thousand, which was completely impossible for him. He said that with a heavy heart; for his married life was a kind of hell.</cite>
+    </div>
+
+    <h3>Chapter 9 Quotes</h3>
+
+    <div class="quote-block fade-in">
+        <p>"Excuse me, sir, didn't I see you come out of that gentleman's house?"</p>
+        <cite>— Stephen had just left Bounderby's house and crossed the street when an old woman touched his arm. She was in clean and plain dress, and had obviously travelled some distance. She inquired about Bounderby and was grateful for his answers.</cite>
+    </div>
+
+    <div class="quote-block fade-in">
+        <p>"I spend my savings like this once every year. I come to see that gentleman."</p>
+        <cite>— Seeing that the old woman had obviously traveled some distance and that she had country mud on her shoes, Stephen asked her if she had come from the country. She answered in the affirmative. She told him that she used to save some money to make a 60-kilometre trip once every year to see Bounderby. She added that she was going back the same 60 kilometres that afternoon.</cite>
+    </div>
+
+    <div class="quote-block fade-in">
+        <p>"Are you happy? How long have you worked there?"</p>
+        <cite>— The old woman was simple enough to think that all was well with the workers in Bounderby's factory. She asked Stephen if he was happy and, of course, expected him to be. When she learnt that Stephen had worked with Bounderby for about twelve years, she kissed his hand gratefully. Later on that woman turned out to be Mrs. Pegler, Bounderby's mother.</cite>
+    </div>
+
+    <div class="quote-block fade-in">
+        <p>"So I came to do what little I could."</p>
+        <cite>— These words were said by Rachel to Stephen. She meant she had come to his house to help his wife who was her friend in their young years. Rachel begged him not to let his wife die or suffer.</cite>
+    </div>
+
+    <div class="quote-block fade-in">
+        <p>"I can keep awake many nights. It's you who are in need of rest."</p>
+        <cite>— Rachel said this to Stephen, when he told her to have her night's rest, after the care she had taken of his wife. She was willing to stay and continue that care, for his sake and for his wife's sake, too.</cite>
+    </div>
+
+    <div class="quote-block fade-in">
+        <p>"You're trembling with the cold and wet."</p>
+        <cite>— This remark Rachel made to Stephen. In fact, he was trembling with fear at the sight of the bottle of poison, which could have put an end to his troubles.</cite>
+    </div>
+
+    <div class="quote-block fade-in">
+        <p>"When she gets better, Stephen, it's to be hoped that she'll leave you to yourself again."</p>
+        <cite>— Rachel said this to Stephen, about his sick wife who used to desert him for long periods then come back to disturb his worried life. Rachel meant to console him with those words.</cite>
+    </div>
+
+    <div class="quote-block fade-in">
+        <p>"You're an angel, Rachel."</p>
+        <cite>— Stephen said this to Rachel. In spite of their desperate love, she helped him in his troubles, and took care of the woman who stood in the way of their love.</cite>
+    </div>
+</section>
+
+<!-- ==================== STUDY QUESTIONS ==================== -->
+<div class="section-alt" id="study">
+    <div>
+        <h2>Study Questions</h2>
+
+        <div class="audio-controls">
+            <button class="audio-btn" id="btn-study" onclick="playNarration('study')">
+                <span>🔊</span><span id="text-study">Play Study Questions Guide</span>
+            </button>
+            <div class="audio-wave" id="wave-study"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="audio-status" id="status-study">Ready to play</div>
+        </div>
+
+        <h3>Chapter 8 — Stephen Blackpool</h3>
+
+        <div class="question fade-in">
+            <h4>1. Who was Stephen Blackpool?</h4>
+            <div class="answer">
+                <p>Stephen Blackpool was a Hand in Bounderby's factory in Coketown. He was forty years of age, but looked older. He had a hard life. His wife was a dirty, wild-looking woman, mad over drink. She was his great problem. He loved a woman called Rachel. She was also a Hand in the Bounderby factory. Her face was quiet, with gentle eyes. Her hair was dark. She was about thirty-five. She was Stephen's friend.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>2. What was wrong with Stephen Blackpool?</h4>
+            <div class="answer">
+                <p>He was in a mess. He did not know what to do towards his wife. She took to drinking, stopped working and sold the furniture and clothes to buy drink. Stephen visited Mr. Bounderby to ask for advice. He wanted to find a way to divorce his wife. Mr. Bounderby could not help him as the law punished the husband who ran away from his wife, or married another woman besides her.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>3. Comment on the quote: "I don't see Rachel."</h4>
+            <div class="answer">
+                <p>Stephen Blackpool said this to himself, one wet night, when all the Hands were hurrying home after work. Rachel was the apple of his eye and the comfort of his heart in the mess of all his life. He had been tied to a bad wife who used to leave him then come back, drunk and in need of money to buy more drink.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>4. Comment on the quote: "I never know when I'm going to leave work and it's better for us not to be seen together. We're old friends, but it's better."</h4>
+            <div class="answer">
+                <p>These words were said by Rachel to Stephen Blackpool when he met her after the end of the work day. Stephen was fond of her and wanted to marry her, but the law prevented him. She was fond of him as well. But she disliked to be seen with him, for he was a married man and people might talk.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>5. Comment on the quote: "But it's hard, Rachel."</h4>
+            <div class="answer">
+                <p>Stephen said this to Rachel who advised him not to let people see them together. There was not the least hope of their getting married, because Stephen had already been married to another woman who was the cause of his misery.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>6. Comment on the quote: "Mercy of Heaven! Have you come back again?"</h4>
+            <div class="answer">
+                <p>Stephen said this to his wife. After a period of absence, she had come back, drunk and dirty. Then she went to sleep leaving him to sleep the night in a chair.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>7. Comment on the quote: "I've come, sir, to ask your advice. I need it badly."</h4>
+            <div class="answer">
+                <p>These words were said by Stephen to Bounderby. He visited Bounderby to find him a way out of his unhappy marriage. His wife took to drinking, stopped working, and sold the furniture and clothes to buy drink.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>8. Comment on the quote: "Now, Stephen, what's the matter with you? You haven't come to make a complaint."</h4>
+            <div class="answer">
+                <p>This was said by Mr. Bounderby, Stephen's employer, when the latter called on him for advice. The manner in which Bounderby dealt with Stephen was short of sympathy. He ignored the poor man's suffering altogether, and assured him that there was no way out for him.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>9. Comment on the quote: "I have the friendship of the best woman living. If it wasn't for her, I should go mad."</h4>
+            <div class="answer">
+                <p>These words were said to Bounderby by Stephen who wanted to find a way to divorce his wife and marry Rachel, or he would go mad with unhappiness.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>10. Comment on the quote: "Life is a mess. And the sooner I'm dead, the better."</h4>
+            <div class="answer">
+                <p>These words were said by Stephen to Bounderby and Sparsit, when they told him that all the roads were blocked against his desire to divorce his wife. The one and open way would cost him no less than a thousand pounds, perhaps three thousand, which was completely impossible for him. He said that with a heavy heart; for his married life was a kind of hell.</p>
+            </div>
+        </div>
+
+        <h3>Chapter 9 — The Old Woman</h3>
+
+        <div class="question fade-in">
+            <h4>1. Why was the old woman happy when she met Stephen?</h4>
+            <div class="answer">
+                <p>She was happy because she wished to see Bounderby, but she saw Stephen who had seen him a few minutes before. Stephen told her that Bounderby was in good health, which made her very happy. The old woman kissed Stephen's hand because he had worked in Bounderby's factory for twelve years.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>2. Why did Rachel go to Stephen's house? What did she do there?</h4>
+            <div class="answer">
+                <p>Rachel went to Stephen's house to look after his wife who was very ill. She used to work with her when they were girls. Rachel cleaned the room, lighted a fire, and tidied up and nursed the sick woman. When Stephen came back, his eyes fell on the bottle with the label "Poison." He turned very white, and a sudden horror seemed to seize him, making his limbs shake.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>3. How could Stephen's wife have ended her life? How was she saved?</h4>
+            <div class="answer">
+                <p>She wanted to drink the bottle on the table beside her bed, unaware that it contained poison. She was saved by Rachel who sprang up and fought her till she managed to take the poison from her. If Stephen's wife had drunk the poison, she would have offered Stephen and Rachel the solution to their problem. Stephen went down on his knees before Rachel to express his gratitude to her angelic act. She saved his wife's life, and him from killing his wife or himself or both.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>4. Comment on the quote: "Excuse me, sir, didn't I see you come out of that gentleman's house?"</h4>
+            <div class="answer">
+                <p>Stephen had just left Bounderby's house and crossed the street when an old woman touched his arm. She was in clean and plain dress, and had obviously travelled some distance. She inquired about Bounderby and was grateful for his answers. She even went to have a look at Bounderby's factory from the outside. She was clearly interested in Bounderby and happy for his achievement.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>5. Comment on the quote: "I spend my savings like this once every year. I come to see that gentleman."</h4>
+            <div class="answer">
+                <p>Seeing that the old woman had obviously traveled some distance and that she had country mud on her shoes, Stephen asked her if she had come from the country. She answered in the affirmative. She told him that she used to save some money to make a 60-kilometre trip once every year to see Bounderby. She added that she was going back the same 60 kilometres that afternoon.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>6. Comment on the quote: "Are you happy? How long have you worked there?"</h4>
+            <div class="answer">
+                <p>The old woman was simple enough to think that all was well with the workers in Bounderby's factory. She asked Stephen if he was happy and, of course, expected him to be. When she learnt that Stephen had worked with Bounderby for about twelve years, she kissed his hand gratefully. Later on that woman turned out to be Mrs. Pegler, Bounderby's mother.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>7. Comment on the quote: "The wind? True!"</h4>
+            <div class="answer">
+                <p>It was really a wet, windy and thundering night, when Stephen was going back home, almost unconscious. It was Rachel who awakened him to that, and that was in his own apartment. The landlady had called her to care for his wife in his absence.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>8. Comment on the quote: "I can keep awake many nights. It's you who are in need of rest."</h4>
+            <div class="answer">
+                <p>Rachel said this to Stephen, when he told her to have her night's rest, after the care she had taken of his wife. She was willing to stay and continue that care, for his sake and for his wife's sake, too.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>9. Comment on the quote: "You're trembling with the cold and wet."</h4>
+            <div class="answer">
+                <p>This remark Rachel made to Stephen. In fact, he was trembling with fear at the sight of the bottle of poison, which could have put an end to his troubles.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>10. Comment on the quote: "When she gets better, Stephen, it's to be hoped that she'll leave you to yourself again."</h4>
+            <div class="answer">
+                <p>Rachel said this to Stephen, about his sick wife who used to desert him for long periods then come back to disturb his worried life. Rachel meant to console him with those words.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>11. Comment on the quote: "You're an angle, Rachel."</h4>
+            <div class="answer">
+                <p>Stephen said this to Rachel. In spite of their desperate love, she helped him in his troubles, and took care of the woman who stood in the way of their love.</p>
+            </div>
+        </div>
+
+        <div class="question fade-in">
+            <h4>12. Comment on the quote: "So I came to do what little I could."</h4>
+            <div class="answer">
+                <p>These words were said by Rachel to Stephen. She meant she had come to his house to help his wife who was her friend in their young years. Rachel begged him not to let his wife die or suffer.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CONCLUSION -->
+<section>
+    <h2>Chapters 8 &amp; 9: The Complete Picture</h2>
+    <div class="card fade-in">
+        <p>These chapters form a crucial study of working-class suffering in Victorian England. Through Stephen Blackpool, Dickens humanizes the "Hands" of industrial Coketown, showing that behind the economic statistics are real people with complex emotional lives, trapped by circumstances beyond their control.</p>
+        <br>
+        <p>The introduction of the mysterious old woman — later revealed to be Mrs. Pegler, Bounderby's mother — adds intrigue and foreshadows the unmasking of Bounderby's false self-made-man myth. Her admiration for the factory contrasts sharply with Stephen's misery, highlighting how the wealthy are insulated from the reality of working-class life.</p>
+        <br>
+        <p>Rachael emerges as the moral center of these chapters — her selfless care for Stephen's wife demonstrates that true nobility exists among the poor, even as the wealthy display indifference and moral rigidity.</p>
+    </div>
+    <div class="theme-tags" style="justify-content:center;margin-top:2rem;">
+        <span class="theme-tag">🔥 Industrial Critique</span>
+        <span class="theme-tag">💔 Trapped Love</span>
+        <span class="theme-tag">⚖️ Social Injustice</span>
+        <span class="theme-tag">👼 Moral Nobility</span>
+    </div>
+</section>
+
+<footer>
+    <p>Hard Times — Chapters 8 &amp; 9 Study Guide</p>
+    <p style="margin-top:0.5rem;font-size:0.9rem;">Based on Charles Dickens' novel of industrial life and human dignity</p>
+</footer>
+
+<script>
+const speechSynthesis = window.speechSynthesis;
+let currentUtterance = null;
+let currentPlayingId = null;
+let speechRate = 0.8;
+
+// =====================================================================
+// NARRATION SCRIPTS — each script reads EXACTLY the on-screen text
+// =====================================================================
+const narrations = {
+
+    ch8: `Chapter 8: Stephen Blackpool.
+Stephen is a middle-aged factory worker, often referred to as Old Stephen due to his prematurely aged appearance caused by the hardships he has endured.
+After work, Stephen waits for Rachael, a woman he deeply cares for. They walk together, and it is evident that Stephen has strong feelings for her, though they are not married.
+Stephen returns to his rented room to find his drunken wife, who has come back after one of her frequent absences. This encounter highlights the misery in Stephen's personal life.
+The chapter contrasts the sweet and caring Rachael with Stephen's drunken and abusive wife, emphasizing the emotional turmoil in Stephen's life.
+The chapter begins with Stephen Blackpool working tirelessly at the factory. The harsh conditions and monotonous labor highlight the dehumanizing effects of industrialization.
+During his noon break, Stephen visits Mr. Bounderby to seek advice about his troubled marriage. Bounderby is at home, enjoying a luxurious lunch with Mrs. Sparsit.
+Stephen explains his situation to Bounderby, detailing how his wife has become a hopeless alcoholic and frequently disappears, only to return and cause more distress. He asks if there is any way to legally end his marriage.
+Bounderby dismisses Stephen's plea, stating that divorce is too expensive and not an option for someone of Stephen's social standing. He insists that Stephen must accept his situation and continue to fulfill his marital obligations.
+Mrs. Sparsit is scandalized by Stephen's request and looks down on him for daring to question the sanctity of marriage.
+Disheartened, Stephen leaves Bounderby's residence, realizing that there is no escape from his unhappy marriage.`,
+
+    bound: `Stephen's Plea to Bounderby.
+During his noon break, Stephen visits Mr. Bounderby's house. He finds Bounderby at home, enjoying a luxurious lunch with Mrs. Sparsit. Stephen humbly asks for advice about his troubled marriage.
+Stephen says: I've come, sir, to ask your advice. I need it badly.
+Bounderby's response is cold and dismissive. The manner in which Bounderby dealt with Stephen was short of sympathy. He ignored the poor man's suffering altogether, and assured him that there was no way out for him.
+Bounderby says: Now, Stephen, what's the matter with you? You haven't come to make a complaint.
+Stephen told Bounderby he had the friendship of the best woman living, and if it wasn't for her, he should go mad.
+Mrs. Sparsit was scandalized by Stephen's request to end his marriage. Bounderby explains that the one and open way to divorce would cost no less than a thousand pounds, perhaps three thousand, which was completely impossible for Stephen.
+Stephen says: Life is a mess. And the sooner I'm dead, the better.`,
+
+    ch9: `Chapter 9: The Old Woman.
+Stephen Blackpool meets an old woman outside Mr. Bounderby's house. She inquires about Bounderby's well-being and reveals she visits Coketown once a year to see him from afar. Stephen reflects on his unfulfilled love for Rachael and his unhappy marriage.
+Stephen Blackpool returns home after his shift to find Rachael caring for his bedridden wife. Rachael, who grew up with Stephen's wife and was her best friend, feels a duty to help despite the difficult circumstances.
+As Stephen watches Rachael tend to his wife, he is reminded of the dark thoughts he had about his wife on his way home. Overcome with emotion, he eventually falls into an uneasy sleep.
+He wakes up to see his wife attempting to poison herself. Stephen freezes, unable to act, but Rachael quickly intervenes and saves her.
+This chapter highlights Rachael's selflessness and compassion, contrasting sharply with Stephen's despair and helplessness. It also underscores the themes of duty, friendship, and the harsh realities faced by the working class.
+The old woman said: I spend my savings like this once every year. I come to see that gentleman. She made a 60-kilometre trip once every year to see Bounderby.
+The old woman was simple enough to think that all was well with the workers in Bounderby's factory. She asked Stephen if he was happy. When she learnt that Stephen had worked with Bounderby for about twelve years, she kissed his hand gratefully. Later, that woman turned out to be Mrs. Pegler — Bounderby's mother.
+Rachel went to Stephen's house to look after his wife who was very ill. She cleaned the room, lighted a fire, tidied up and nursed the sick woman.
+She wanted to drink the bottle on the table beside her bed, unaware that it contained poison. She was saved by Rachel who sprang up and fought her till she managed to take the poison from her. Stephen went down on his knees before Rachel to express his gratitude to her angelic act.`,
+
+    quotes: `Important Quotes from Chapters 8 and 9.
+
+Chapter 8 Quotes:
+
+Quote 1: I don't see Rachel.
+Explanation: Stephen Blackpool said this to himself, one wet night, when all the Hands were hurrying home after work. Rachel was the apple of his eye and the comfort of his heart in the mess of all his life. He had been tied to a bad wife who used to leave him then come back, drunk and in need of money to buy more drink.
+
+Quote 2: I never know when I'm going to leave work and it's better for us not to be seen together. We're old friends, but it's better.
+Explanation: These words were said by Rachel to Stephen Blackpool when he met her after the end of the work day. Stephen was fond of her and wanted to marry her, but the law prevented him. She was fond of him as well. But she disliked to be seen with him, for he was a married man and people might talk.
+
+Quote 3: But it's hard, Rachel.
+Explanation: Stephen said this to Rachel who advised him not to let people see them together. There was not the least hope of their getting married, because Stephen had already been married to another woman who was the cause of his misery.
+
+Quote 4: Mercy of Heaven! Have you come back again?
+Explanation: Stephen said this to his wife. After a period of absence, she had come back, drunk and dirty. Then she went to sleep leaving him to sleep the night in a chair.
+
+Quote 5: I've come, sir, to ask your advice. I need it badly.
+Explanation: These words were said by Stephen to Bounderby. He visited Bounderby to find him a way out of his unhappy marriage. His wife took to drinking, stopped working, and sold the furniture and clothes to buy drink.
+
+Quote 6: Now, Stephen, what's the matter with you? You haven't come to make a complaint.
+Explanation: This was said by Mr. Bounderby, Stephen's employer. The manner in which Bounderby dealt with Stephen was short of sympathy. He ignored the poor man's suffering altogether, and assured him that there was no way out for him.
+
+Quote 7: I have the friendship of the best woman living. If it wasn't for her, I should go mad.
+Explanation: These words were said to Bounderby by Stephen who wanted to find a way to divorce his wife and marry Rachel, or he would go mad with unhappiness.
+
+Quote 8: Life is a mess. And the sooner I'm dead, the better.
+Explanation: These words were said by Stephen to Bounderby and Sparsit, when they told him that all the roads were blocked against his desire to divorce his wife. The one and open way would cost him no less than a thousand pounds, perhaps three thousand, which was completely impossible for him.
+
+Chapter 9 Quotes:
+
+Quote 1: Excuse me, sir, didn't I see you come out of that gentleman's house?
+Explanation: Stephen had just left Bounderby's house when an old woman touched his arm. She was in clean and plain dress, and had obviously travelled some distance. She inquired about Bounderby and was grateful for his answers.
+
+Quote 2: I spend my savings like this once every year. I come to see that gentleman.
+Explanation: She told him that she used to save some money to make a 60-kilometre trip once every year to see Bounderby. She added that she was going back the same 60 kilometres that afternoon.
+
+Quote 3: Are you happy? How long have you worked there?
+Explanation: The old woman was simple enough to think that all was well with the workers in Bounderby's factory. She asked Stephen if he was happy and, of course, expected him to be. Later on that woman turned out to be Mrs. Pegler, Bounderby's mother.
+
+Quote 4: So I came to do what little I could.
+Explanation: These words were said by Rachel to Stephen. She meant she had come to his house to help his wife who was her friend in their young years.
+
+Quote 5: I can keep awake many nights. It's you who are in need of rest.
+Explanation: Rachel said this to Stephen, when he told her to have her night's rest, after the care she had taken of his wife. She was willing to stay and continue that care, for his sake and for his wife's sake, too.
+
+Quote 6: You're trembling with the cold and wet.
+Explanation: This remark Rachel made to Stephen. In fact, he was trembling with fear at the sight of the bottle of poison, which could have put an end to his troubles.
+
+Quote 7: When she gets better, Stephen, it's to be hoped that she'll leave you to yourself again.
+Explanation: Rachel said this to Stephen, about his sick wife who used to desert him for long periods then come back to disturb his worried life. Rachel meant to console him with those words.
+
+Quote 8: You're an angel, Rachel.
+Explanation: Stephen said this to Rachel. In spite of their desperate love, she helped him in his troubles, and took care of the woman who stood in the way of their love.`,
+
+    study: `Study Questions for Hard Times, Chapters 8 and 9.
+
+Chapter 8 — Stephen Blackpool.
+
+Question 1: Who was Stephen Blackpool?
+Answer: Stephen Blackpool was a Hand in Bounderby's factory in Coketown. He was forty years of age, but looked older. He had a hard life. His wife was a dirty, wild-looking woman, mad over drink. She was his great problem. He loved a woman called Rachel. She was also a Hand in the Bounderby factory. Her face was quiet, with gentle eyes. Her hair was dark. She was about thirty-five. She was Stephen's friend.
+
+Question 2: What was wrong with Stephen Blackpool?
+Answer: He was in a mess. He did not know what to do towards his wife. She took to drinking, stopped working and sold the furniture and clothes to buy drink. Stephen visited Mr. Bounderby to ask for advice. He wanted to find a way to divorce his wife. Mr. Bounderby could not help him as the law punished the husband who ran away from his wife, or married another woman besides her.
+
+Question 3: Comment on the quote: I don't see Rachel.
+Answer: Stephen Blackpool said this to himself, one wet night, when all the Hands were hurrying home after work. Rachel was the apple of his eye and the comfort of his heart in the mess of all his life. He had been tied to a bad wife who used to leave him then come back, drunk and in need of money to buy more drink.
+
+Question 4: Comment on the quote: We're old friends, but it's better for us not to be seen together.
+Answer: These words were said by Rachel to Stephen Blackpool when he met her after the end of the work day. Stephen was fond of her and wanted to marry her, but the law prevented him. She was fond of him as well. But she disliked to be seen with him, for he was a married man and people might talk.
+
+Question 5: Comment on the quote: But it's hard, Rachel.
+Answer: Stephen said this to Rachel who advised him not to let people see them together. There was not the least hope of their getting married, because Stephen had already been married to another woman who was the cause of his misery.
+
+Question 6: Comment on the quote: Mercy of Heaven! Have you come back again?
+Answer: Stephen said this to his wife. After a period of absence, she had come back, drunk and dirty. Then she went to sleep leaving him to sleep the night in a chair.
+
+Question 7: Comment on the quote: I've come, sir, to ask your advice. I need it badly.
+Answer: These words were said by Stephen to Bounderby. He visited Bounderby to find him a way out of his unhappy marriage. His wife took to drinking, stopped working, and sold the furniture and clothes to buy drink.
+
+Question 8: Comment on the quote: Now, Stephen, what's the matter with you? You haven't come to make a complaint.
+Answer: This was said by Mr. Bounderby, Stephen's employer, when the latter called on him for advice. The manner in which Bounderby dealt with Stephen was short of sympathy. He ignored the poor man's suffering altogether, and assured him that there was no way out for him.
+
+Question 9: Comment on the quote: I have the friendship of the best woman living. If it wasn't for her, I should go mad.
+Answer: These words were said to Bounderby by Stephen who wanted to find a way to divorce his wife and marry Rachel, or he would go mad with unhappiness.
+
+Question 10: Comment on the quote: Life is a mess. And the sooner I'm dead, the better.
+Answer: These words were said by Stephen to Bounderby and Sparsit, when they told him that all the roads were blocked against his desire to divorce his wife. The one and open way would cost him no less than a thousand pounds, perhaps three thousand, which was completely impossible for him. He said that with a heavy heart; for his married life was a kind of hell.
+
+Chapter 9 — The Old Woman.
+
+Question 1: Why was the old woman happy when she met Stephen?
+Answer: She was happy because she wished to see Bounderby, but she saw Stephen who had seen him a few minutes before. Stephen told her that Bounderby was in good health, which made her very happy. The old woman kissed Stephen's hand because he had worked in Bounderby's factory for twelve years.
+
+Question 2: Why did Rachel go to Stephen's house? What did she do there?
+Answer: Rachel went to Stephen's house to look after his wife who was very ill. She used to work with her when they were girls. Rachel cleaned the room, lighted a fire, and tidied up and nursed the sick woman. When Stephen came back, his eyes fell on the bottle with the label Poison. He turned very white, and a sudden horror seemed to seize him, making his limbs shake.
+
+Question 3: How could Stephen's wife have ended her life? How was she saved?
+Answer: She wanted to drink the bottle on the table beside her bed, unaware that it contained poison. She was saved by Rachel who sprang up and fought her till she managed to take the poison from her. If Stephen's wife had drunk the poison, she would have offered Stephen and Rachel the solution to their problem. Stephen went down on his knees before Rachel to express his gratitude to her angelic act. She saved his wife's life, and him from killing his wife or himself or both.
+
+Question 4: Comment on the quote: Excuse me, sir, didn't I see you come out of that gentleman's house?
+Answer: Stephen had just left Bounderby's house and crossed the street when an old woman touched his arm. She was in clean and plain dress, and had obviously travelled some distance. She inquired about Bounderby and was grateful for his answers. She even went to have a look at Bounderby's factory from the outside. She was clearly interested in Bounderby and happy for his achievement.
+
+Question 5: Comment on the quote: I spend my savings like this once every year. I come to see that gentleman.
+Answer: Seeing that the old woman had obviously traveled some distance and that she had country mud on her shoes, Stephen asked her if she had come from the country. She answered in the affirmative. She told him that she used to save some money to make a 60-kilometre trip once every year to see Bounderby. She added that she was going back the same 60 kilometres that afternoon.
+
+Question 6: Comment on the quote: Are you happy? How long have you worked there?
+Answer: The old woman was simple enough to think that all was well with the workers in Bounderby's factory. She asked Stephen if he was happy and, of course, expected him to be. When she learnt that Stephen had worked with Bounderby for about twelve years, she kissed his hand gratefully. Later on that woman turned out to be Mrs. Pegler, Bounderby's mother.
+
+Question 7: Comment on the quote: The wind? True!
+Answer: It was really a wet, windy and thundering night, when Stephen was going back home, almost unconscious. It was Rachel who awakened him to that, and that was in his own apartment. The landlady had called her to care for his wife in his absence.
+
+Question 8: Comment on the quote: I can keep awake many nights. It's you who are in need of rest.
+Answer: Rachel said this to Stephen, when he told her to have her night's rest, after the care she had taken of his wife. She was willing to stay and continue that care, for his sake and for his wife's sake, too.
+
+Question 9: Comment on the quote: You're trembling with the cold and wet.
+Answer: This remark Rachel made to Stephen. In fact, he was trembling with fear at the sight of the bottle of poison, which could have put an end to his troubles.
+
+Question 10: Comment on the quote: When she gets better, Stephen, it's to be hoped that she'll leave you to yourself again.
+Answer: Rachel said this to Stephen, about his sick wife who used to desert him for long periods then come back to disturb his worried life. Rachel meant to console him with those words.
+
+Question 11: Comment on the quote: You're an angle, Rachel.
+Answer: Stephen said this to Rachel. In spite of their desperate love, she helped him in his troubles, and took care of the woman who stood in the way of their love.
+
+Question 12: Comment on the quote: So I came to do what little I could.
+Answer: These words were said by Rachel to Stephen. She meant she had come to his house to help his wife who was her friend in their young years. Rachel begged him not to let his wife die or suffer.`
+};
+
+// =====================================================================
+// AUDIO PLAYER LOGIC
+// =====================================================================
+function setSpeed(rate) {
+    speechRate = rate;
+    document.querySelectorAll('.speed-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById('speed-' + rate).classList.add('active');
+    if (currentPlayingId) { playNarration(currentPlayingId); }
+}
+
+function playNarration(id) {
+    if (!speechSynthesis) { alert('Audio narration is not supported in your browser.'); return; }
+    if (currentPlayingId === id) { stopNarration(); return; }
+    stopNarration();
+    currentPlayingId = id;
+    updateUI(id, 'playing');
+
+    currentUtterance = new SpeechSynthesisUtterance(narrations[id]);
+    currentUtterance.rate = speechRate;
+    currentUtterance.pitch = 1;
+    currentUtterance.volume = 1;
+
+    const voices = speechSynthesis.getVoices();
+    const preferredVoice =
+        voices.find(v => v.name.includes('Google US English')) ||
+        voices.find(v => v.name.includes('Samantha')) ||
+        voices.find(v => v.lang === 'en-US') ||
+        voices[0];
+    if (preferredVoice) { currentUtterance.voice = preferredVoice; }
+
+    currentUtterance.onend = () => stopNarration();
+    currentUtterance.onerror = () => { updateUI(id, 'error'); currentPlayingId = null; };
+
+    speechSynthesis.speak(currentUtterance);
+}
+
+function stopNarration() {
+    if (speechSynthesis) { speechSynthesis.cancel(); }
+    if (currentPlayingId) { updateUI(currentPlayingId, 'stopped'); }
+    currentUtterance = null;
+    currentPlayingId = null;
+}
+
+function updateUI(id, state) {
+    const btn = document.getElementById('btn-' + id);
+    const textEl = document.getElementById('text-' + id);
+    const wave = document.getElementById('wave-' + id);
+    const status = document.getElementById('status-' + id);
+    if (!btn) return;
+
+    if (state === 'playing') {
+        btn.classList.add('playing');
+        textEl.textContent = textEl.textContent.replace('Play', 'Stop');
+        wave.classList.add('playing');
+        status.textContent = 'Playing...';
+        status.classList.add('playing');
+    } else if (state === 'stopped') {
+        btn.classList.remove('playing');
+        textEl.textContent = textEl.textContent.replace('Stop', 'Play');
+        wave.classList.remove('playing');
+        status.textContent = 'Ready to play';
+        status.classList.remove('playing');
+    } else if (state === 'error') {
+        btn.classList.remove('playing');
+        textEl.textContent = textEl.textContent.replace('Stop', 'Play');
+        wave.classList.remove('playing');
+        status.textContent = 'Error — try again';
+        status.style.color = '#ff4757';
+    }
+}
+
+if (speechSynthesis) {
+    speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+    setTimeout(() => speechSynthesis.getVoices(), 100);
+}
+window.onbeforeunload = () => { if (speechSynthesis) speechSynthesis.cancel(); };
+
+// Scroll fade-in
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', e => {
+        e.preventDefault();
+        const t = document.querySelector(anchor.getAttribute('href'));
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+});
+</script>
+</body>
+</html>
